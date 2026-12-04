@@ -315,7 +315,7 @@ function label(g,txt,x1,y1,x2,y2,fill,sub){
 
 const LABELS=[];
 function labelText(s){if(L==='zh'&&s.zh)return s.zh;if(L==='tw'&&s.tw)return s.tw;return s.floor==='2MF'?s.raw.replace(/ PFM$/,''):s.raw}
-function relabel(){for(const [sg,s] of LABELS){sg.querySelectorAll('text').forEach(x=>x.remove());const sub=L==='ko'&&s.ko&&s.cat!=='z'?s.ko.replace(/·/g,''):'';label(sg,labelText(s),s.x1+1,s.y1+1,s.x2-1,s.y2-1,TXT[s.cat],sub)}}
+function relabel(){for(const [sg,s] of LABELS){sg.querySelectorAll('text').forEach(x=>x.remove());const sub='';label(sg,labelText(s),s.x1+1,s.y1+1,s.x2-1,s.y2-1,TXT[s.cat],sub)}}
 /* ===== draw floors (Google-indoor style) ===== */
 for(const f of ORDER){const d=F[f],g=el('g',{id:'fl_'+f,style:'display:none'},$('floorsG'));
   const [a,b,c,e]=d.bg;
