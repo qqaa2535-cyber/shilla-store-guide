@@ -315,7 +315,7 @@ function label(g,txt,x1,y1,x2,y2,fill,sub){
 
 const LABELS=[];
 function labelText(s){if(L==='zh'&&s.zh)return s.zh;if(L==='tw'&&s.tw)return s.tw;return s.floor==='2MF'?s.raw.replace(/ PFM$/,''):s.raw}
-function relabel(){for(const [sg,s] of LABELS){sg.querySelectorAll('text').forEach(x=>x.remove());const sub=L==='ko'&&s.ko&&s.cat!=='z'?s.ko.replace(/·/g,''):'';label(sg,labelText(s),s.x1+1,s.y1+2.2,s.x2-1,s.y2-1,TXT[s.cat],sub)}}
+function relabel(){for(const [sg,s] of LABELS){sg.querySelectorAll('text').forEach(x=>x.remove());const sub=L==='ko'&&s.ko&&s.cat!=='z'?s.ko.replace(/·/g,''):'';label(sg,labelText(s),s.x1+1,s.y1+1,s.x2-1,s.y2-1,TXT[s.cat],sub)}}
 /* ===== draw floors (Google-indoor style) ===== */
 for(const f of ORDER){const d=F[f],g=el('g',{id:'fl_'+f,style:'display:none'},$('floorsG'));
   const [a,b,c,e]=d.bg;
@@ -324,7 +324,6 @@ for(const f of ORDER){const d=F[f],g=el('g',{id:'fl_'+f,style:'display:none'},$(
   d.storeEls={};
   for(const s of d.stores){const sg=el('g',{},g);
     const r=el('rect',{x:s.x1+.7,y:s.y1+.7,width:s.x2-s.x1-1.4,height:s.y2-s.y1-1.4,rx:1.5,fill:COL[s.cat],stroke:'#d5d9e0','stroke-width':.6},sg);
-    if(s.cat!=='z')el('rect',{x:s.x1+1.3,y:s.y1+1.3,width:Math.max(0,s.x2-s.x1-2.6),height:1.4,rx:.7,fill:ACC[s.cat]},sg);
     LABELS.push([sg,s]);d.storeEls[s.raw+s.x1]=r}
   if(f==='2MF'){const tx=el('text',{x:400,y:209,'font-size':8,'text-anchor':'middle','font-weight':700,fill:'#c2185b','letter-spacing':'.2em'},g);tx.textContent='PERFUMES'}
   for(const q of d.esc){el('rect',{x:q[0],y:q[1],width:q[2]-q[0],height:q[3]-q[1],rx:1.5,fill:'#e3e5e8',stroke:'#c9ced6','stroke-width':.6},g);
@@ -614,7 +613,7 @@ function applyLang(){relabel();document.documentElement.lang={ko:'ko',zh:'zh-CN'
   $('chips').innerHTML=`<button class="chip" data-k="wc">${chipSvg('wc')}${t('chipWc')}</button><button class="chip" data-k="awc">${chipSvg('awc')}${t('fac').awc}</button><button class="chip" data-k="esc">${chipSvg('esc')}${t('chipEsc')}</button><button class="chip" data-k="info">${chipSvg('info')}${t('chipInfo')}</button>`;
   langLabel();
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const o=nearestOf([k]);if(o)setDest(o,'(바로가기 버튼)')});
-  $('legend').innerHTML=Object.entries(t('cat')).filter(([k])=>k!=='z').map(([k,v])=>`<span><b style="background:${COL[k]};border-top:3px solid ${ACC[k]}"></b>${v}</span>`).join('');
+  $('legend').innerHTML=Object.entries(t('cat')).filter(([k])=>k!=='z').map(([k,v])=>`<span><b style="background:${COL[k]}"></b>${v}</span>`).join('');
   refreshFrom();if(DEST)$('inTo').value=nm(DEST)+' · '+DEST.floor;renderSheet();drawPois();drawRoute()}
 
 const SPDS=[0.5,1,2];function spdLabel(){$('spdBtn').textContent=(SPD===0.5?'🐢 ':SPD===2?'🐇 ':'🚶 ')+t('speed')+' '+SPD+'x'}
